@@ -95,7 +95,7 @@ namespace TqkLibrary.Aegisub.Models
                         }
                         else if (item.Value.Value is float f)
                         {
-                            replaced = f.ToString("F1");
+                            replaced = f.ToString("F1", System.Globalization.CultureInfo.InvariantCulture);
                         }
                         else
                         {

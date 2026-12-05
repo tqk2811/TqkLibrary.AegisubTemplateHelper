@@ -68,14 +68,14 @@ namespace TqkLibrary.Aegisub.Models
         {
             string[] parts =
             {
-                Layer.ToString(),
+                Layer.ToString(System.Globalization.CultureInfo.InvariantCulture),
                 Start.ToTimeString(),
                 End.ToTimeString(),
                 Style,
                 Name ?? string.Empty,
-                MarginL.ToString(),
-                MarginR.ToString(),
-                MarginV.ToString(),
+                MarginL.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                MarginR.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                MarginV.ToString(System.Globalization.CultureInfo.InvariantCulture),
                 Effect ?? string.Empty,
                 Text
             };

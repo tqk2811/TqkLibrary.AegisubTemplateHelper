@@ -106,7 +106,7 @@ namespace TqkLibrary.Aegisub.JsonConverters
         {
             if (type == typeof(System.Drawing.Color))
             {
-                uint abgr = uint.Parse(defaultValue.Length == 6 ? $"FF{defaultValue}" : defaultValue, System.Globalization.NumberStyles.HexNumber);
+                uint abgr = uint.Parse(defaultValue.Length == 6 ? $"FF{defaultValue}" : defaultValue, System.Globalization.NumberStyles.HexNumber, System.Globalization.CultureInfo.InvariantCulture);
                 System.Drawing.Color color = System.Drawing.Color.FromArgb(
                     (int)(abgr >> 24 & 0xFF),  // Alpha
                     (int)(abgr & 0xFF),          // R
@@ -117,7 +117,7 @@ namespace TqkLibrary.Aegisub.JsonConverters
             }
             if (type == typeof(int))
             {
-                return int.Parse(defaultValue);
+                return int.Parse(defaultValue, System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture);
             }
             //if (type == typeof(byte))
             //{
@@ -125,7 +125,7 @@ namespace TqkLibrary.Aegisub.JsonConverters
             //}
             if (type == typeof(float))
             {
-                return float.Parse(defaultValue);
+                return float.Parse(defaultValue, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture);
             }
             return defaultValue;
         }

@@ -1,5 +1,6 @@
 ﻿using System.Drawing;
 using System.Drawing.Text;
+using System.Globalization;
 using System.Runtime.Versioning;
 using TqkLibrary.Aegisub.Enums;
 using TqkLibrary.Aegisub.Interfaces;
@@ -81,7 +82,7 @@ namespace TqkLibrary.Aegisub.Models
                 {
                     Name,
                     Fontname,
-                    Fontsize.ToString(),
+                    Fontsize.ToString(CultureInfo.InvariantCulture),
                     $"&H{PrimaryColour.ToAssColor()}",
                     $"&H{SecondaryColour.ToAssColor()}",
                     $"&H{OutlineColour.ToAssColor()}",
@@ -90,18 +91,18 @@ namespace TqkLibrary.Aegisub.Models
                     Italic ? "-1" : "0",
                     Underline ? "-1" : "0",
                     StrikeOut ? "-1" : "0",
-                    ScaleX.ToString(),
-                    ScaleY.ToString(),
-                    Spacing.ToString("F1"),
-                    Angle.ToString(),
-                    ((int)BorderStyle).ToString(),
-                    Outline.ToString("F1"),
-                    Shadow.ToString("F1"),
-                    ((int)Alignment).ToString(),
-                    MarginL.ToString(),
-                    MarginR.ToString(),
-                    MarginV.ToString(),
-                    Encoding.ToString()
+                    ScaleX.ToString(CultureInfo.InvariantCulture),
+                    ScaleY.ToString(CultureInfo.InvariantCulture),
+                    Spacing.ToString("F1", CultureInfo.InvariantCulture),
+                    Angle.ToString(CultureInfo.InvariantCulture),
+                    ((int)BorderStyle).ToString(CultureInfo.InvariantCulture),
+                    Outline.ToString("F1", CultureInfo.InvariantCulture),
+                    Shadow.ToString("F1", CultureInfo.InvariantCulture),
+                    ((int)Alignment).ToString(CultureInfo.InvariantCulture),
+                    MarginL.ToString(CultureInfo.InvariantCulture),
+                    MarginR.ToString(CultureInfo.InvariantCulture),
+                    MarginV.ToString(CultureInfo.InvariantCulture),
+                    Encoding.ToString(CultureInfo.InvariantCulture)
                 };
                 return $"Style: {string.Join(",", parts)}";
 

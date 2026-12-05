@@ -1,12 +1,5 @@
 # Backlog
 
-### [Cao] Số thực trong file ASS định dạng theo culture hiện tại
-
-- **Vấn đề**: `Spacing/Outline/Shadow.ToString("F1")` và `f.ToString("F1")` dùng `CurrentCulture`; trên vi-VN ra `1,5`, mà dấu phẩy là dấu phân tách trường của dòng `Style:` nên lệch cột. `float.Parse`/`int.Parse` khi đọc template cũng phụ thuộc culture.
-- **Vị trí**: `TqkLibrary.Aegisub/Models/AssStyleData.cs:95,98-99`; `TqkLibrary.Aegisub/Models/AegisubTemplateConfigureData.cs:98`; `TqkLibrary.Aegisub/JsonConverters/AegisubTemplateDictionaryFieldValueConverter.cs:120,128`
-- **Vì sao**: file sub hỏng tuỳ máy; cần `CultureInfo.InvariantCulture`.
-- **Ngày ghi**: 2026-11-30
-
 ### [Vừa] Regex field không khớp giá trị thập phân/âm, field min/max không được thay
 
 - **Vấn đề**: nhóm `([A-z0-9]+)` không chứa `.` hay `-`, nên `[xFloat;1.5]` hoặc giá trị âm không được nhận; `GetSubCommentsAsync` chỉ thay mẫu 2 phần `[name;x]`, mẫu 4 phần `[name;v;min;max]` giữ nguyên trong output. `[A-z]` còn khớp cả các ký tự `[\]^_` và backtick.
