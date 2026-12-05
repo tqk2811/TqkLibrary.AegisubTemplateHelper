@@ -1,10 +1,10 @@
 # Backlog
 
-### [Vừa] Cancellation không tới tiến trình aegisub-cli
+### [Thấp] Đọc template trong GetSubCommentsAsync không nhận CancellationToken
 
-- **Vấn đề**: `GetSubCommentsAsync()` gọi không truyền token; `process.WaitForExitAsync()` không nhận `cancellationToken`, huỷ cũng không kill tiến trình.
-- **Vị trí**: `TqkLibrary.Aegisub.TemplateHelper/AegisubHelper.cs:116,145`
-- **Vì sao**: không huỷ được job render dài, tiến trình mồ côi.
+- **Vấn đề**: phần chờ/kill tiến trình aegisub-cli đã sửa (2026-12-06). Còn lại: `AegisubTemplateConfigureData.GetSubCommentsAsync()`/`LoadFieldAsync()` (virtual, public) không có tham số `CancellationToken`; thêm tham số là đổi API công khai, cần user quyết.
+- **Vị trí**: `TqkLibrary.Aegisub/Models/AegisubTemplateConfigureData.cs:21,78`; nơi gọi `TqkLibrary.Aegisub.TemplateHelper/AegisubHelper.cs:116`
+- **Vì sao**: đọc file template không huỷ được (ngắn, ảnh hưởng nhỏ).
 - **Ngày ghi**: 2026-11-30
 
 ### [Thấp] Nhánh `GDI` của `FontMeasurer` không biên dịch được

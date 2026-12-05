@@ -142,7 +142,16 @@ namespace TqkLibrary.Aegisub.TemplateHelper
                 throw new InvalidOperationException($"Can't start process aegisub-cli");
             Task<string> t_stdout = process.StandardOutput.ReadToEndAsync();
             Task<string> t_stderr = process.StandardError.ReadToEndAsync();
-            await process.WaitForExitAsync();
+            try
+            {
+                await process.WaitForExitAsync(cancellationToken);
+            }
+            catch (OperationCanceledException)
+            {
+                // do not leave an orphan aegisub-cli running after cancel
+                try { process.Kill(true); } catch (InvalidOperationException) { } catch (System.ComponentModel.Win32Exception) { }
+                throw;
+            }
             if (process.ExitCode != 0)
             {
                 string stdout = await t_stdout;
