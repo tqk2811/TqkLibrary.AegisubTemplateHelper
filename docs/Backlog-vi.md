@@ -1,12 +1,5 @@
 # Backlog
 
-### [Cao] `SplitWords` làm mất từ cuối khi từ cuối gây tràn
-
-- **Vấn đề**: tại `i == Count-1` mà cụm nhiều từ tràn, chỉ lấy `i - wasTakeCount` từ (bỏ từ `i`), đặt `wasTakeCount = i` rồi vòng `for` kết thúc nên từ cuối không bao giờ được trả ra. Lỗi có ở cả nhánh có `Words` và nhánh tách theo `Text`.
-- **Vị trí**: `TqkLibrary.Aegisub.TemplateHelper/AegisubTemplateExtensions.cs:25-49`, `:56-80`
-- **Vì sao**: mất chữ cuối câu khi xuống dòng.
-- **Ngày ghi**: 2026-11-30
-
 ### [Cao] Số thực trong file ASS định dạng theo culture hiện tại
 
 - **Vấn đề**: `Spacing/Outline/Shadow.ToString("F1")` và `f.ToString("F1")` dùng `CurrentCulture`; trên vi-VN ra `1,5`, mà dấu phẩy là dấu phân tách trường của dòng `Style:` nên lệch cột. `float.Parse`/`int.Parse` khi đọc template cũng phụ thuộc culture.

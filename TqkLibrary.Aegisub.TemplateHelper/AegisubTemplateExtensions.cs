@@ -45,9 +45,21 @@ namespace TqkLibrary.Aegisub.TemplateHelper
                             Words = wordsList.Clone().ToList(),
                             Text = string.Join(" ", wordsList.Select(x => x.Word))
                         };
-                        if (isFullyWithOneWord) wasTakeCount = i + 1;
-                        else wasTakeCount = i;
+                        //overflow with many words: last word (i) is not taken yet, else everything up to i was taken
+                        if (size.Width > maxWidth && !isFullyWithOneWord) wasTakeCount = i;
+                        else wasTakeCount = i + 1;
                     }
+                }
+                if (wasTakeCount < sentence.Words.Count)//last word overflowed with previous words, emit it alone
+                {
+                    var wordsList = sentence.Words.Skip(wasTakeCount).ToList();
+                    yield return new AegisubSentence()
+                    {
+                        Start = sentence.Start,
+                        End = sentence.End,
+                        Words = wordsList.Clone().ToList(),
+                        Text = string.Join(" ", wordsList.Select(x => x.Word))
+                    };
                 }
             }
             else
@@ -76,9 +88,20 @@ namespace TqkLibrary.Aegisub.TemplateHelper
                             Words = [],
                             Text = string.Join(" ", wordsList)
                         };
-                        if (isFullyWithOneWord) wasTakeCount = i + 1;
-                        else wasTakeCount = i;
+                        //overflow with many words: last word (i) is not taken yet, else everything up to i was taken
+                        if (size.Width > maxWidth && !isFullyWithOneWord) wasTakeCount = i;
+                        else wasTakeCount = i + 1;
                     }
+                }
+                if (wasTakeCount < words.Length)//last word overflowed with previous words, emit it alone
+                {
+                    yield return new AegisubSentence()
+                    {
+                        Start = sentence.Start,
+                        End = sentence.End,
+                        Words = [],
+                        Text = string.Join(" ", words.Skip(wasTakeCount))
+                    };
                 }
             }
         }
