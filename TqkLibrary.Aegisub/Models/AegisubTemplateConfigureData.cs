@@ -106,7 +106,7 @@ namespace TqkLibrary.Aegisub.Models
                         }
 
                         // Replace both [name;value] and [name;value;min;max] placeholders.
-                        line = Regex.Replace(line, $"\\[{Regex.Escape(item.Key)};{ValuePattern}(?:;{ValuePattern};{ValuePattern})?\\]", replaced);
+                        line = Regex.Replace(line, $"\\[{Regex.Escape(item.Key)};{ValuePattern}(?:;{ValuePattern};{ValuePattern})?\\]", _ => replaced);// evaluator: '$' in value must stay literal
                     }
                     return line;
                 })

@@ -7,13 +7,6 @@
 - **Vì sao**: không huỷ được job render dài, tiến trình mồ côi.
 - **Ngày ghi**: 2026-11-30
 
-### [Thấp] Giá trị chứa `$` bị hiểu là substitution của `Regex.Replace`
-
-- **Vấn đề**: `replaced` truyền thẳng làm replacement pattern, `$1`/`$$` trong giá trị bị thay thế.
-- **Vị trí**: `TqkLibrary.Aegisub/Models/AegisubTemplateConfigureData.cs:105`
-- **Vì sao**: nên escape `$` hoặc dùng overload `MatchEvaluator`.
-- **Ngày ghi**: 2026-11-30
-
 ### [Thấp] Nhánh `GDI` của `FontMeasurer` không biên dịch được
 
 - **Vấn đề**: khối `#if GDI` dùng `_typeface`, `_skFont`, `_fontMetrics`, `_height` vốn chỉ khai trong `#if SkiaSharp`; csproj hiện chỉ định nghĩa `SkiaSharp`.
