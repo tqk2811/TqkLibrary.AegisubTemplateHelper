@@ -20,3 +20,10 @@
 - **Vị trí**: gốc repo
 - **Vì sao**: các lỗi [Cao] ở trên đều là logic thuần, dễ viết unit test chặn.
 - **Ngày ghi**: 2026-11-30
+
+### [Thấp] ToTimeString ra chuỗi sai khi TimeSpan âm
+
+- **Vấn đề**: `ToTimeString` ghép trực tiếp từng thành phần; TimeSpan âm (vd `next.Start - current.End` khi từ chồng nhau, hay Start âm) cho chuỗi kiểu `0:-1:-5.-30`, ASS không đọc được. Nên kẹp về 0 hoặc ném lỗi; cần chọn hành vi.
+- **Vị trí**: `TqkLibrary.Aegisub/AegisubExtensions.cs:29`
+- **Vì sao**: dữ liệu đầu vào lệch thời gian sinh file ASS hỏng mà không báo.
+- **Ngày ghi**: 2026-12-06
