@@ -1,12 +1,5 @@
 # Backlog
 
-### [Cao] `SplitWords` trả trùng dòng khi câu vừa khung
-
-- **Vấn đề**: khi `size.Width <= maxWidth` đã `yield return sentence` nhưng không `yield break`, nên vẫn chạy tiếp phần tách và trả thêm các dòng con.
-- **Vị trí**: `TqkLibrary.Aegisub.TemplateHelper/AegisubTemplateExtensions.cs:15-21`
-- **Vì sao**: `AegisubHelper` (khi `IsAllowSplitLine`) sinh dialogue lặp, chữ chồng nhau.
-- **Ngày ghi**: 2026-11-30
-
 ### [Cao] `SplitWords` làm mất từ cuối khi từ cuối gây tràn
 
 - **Vấn đề**: tại `i == Count-1` mà cụm nhiều từ tràn, chỉ lấy `i - wasTakeCount` từ (bỏ từ `i`), đặt `wasTakeCount = i` rồi vòng `for` kết thúc nên từ cuối không bao giờ được trả ra. Lỗi có ở cả nhánh có `Words` và nhánh tách theo `Text`.

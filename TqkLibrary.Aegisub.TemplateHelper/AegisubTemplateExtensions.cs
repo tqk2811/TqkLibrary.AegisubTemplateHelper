@@ -17,6 +17,7 @@ namespace TqkLibrary.Aegisub.TemplateHelper
                 if (size.Width <= maxWidth)
                 {
                     yield return sentence;
+                    yield break;
                 }
             }
             if (sentence.Words.Any())
