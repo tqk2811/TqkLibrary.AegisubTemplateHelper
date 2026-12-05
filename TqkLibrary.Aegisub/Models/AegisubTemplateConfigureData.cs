@@ -99,7 +99,7 @@ namespace TqkLibrary.Aegisub.Models
                         }
                         else
                         {
-                            replaced = item.Value.ToString()!;
+                            replaced = Convert.ToString(item.Value.Value, System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty;
                         }
 
                         line = Regex.Replace(line, $"\\[{Regex.Escape(item.Key)};([A-z0-9]+)\\]", replaced);

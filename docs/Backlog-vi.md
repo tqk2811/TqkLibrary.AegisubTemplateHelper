@@ -1,12 +1,5 @@
 # Backlog
 
-### [Cao] `GetSubCommentsAsync` thay field int/string bằng tên kiểu
-
-- **Vấn đề**: nhánh `else` dùng `item.Value.ToString()`, mà `item.Value` là `AegisubTemplateConfigureFieldValue` (không override `ToString`), nên chuỗi thay vào template là `TqkLibrary.Aegisub.Models.AegisubTemplateConfigureFieldValue` thay vì giá trị. Nhánh Color/float thì đúng (dùng `item.Value.Value`).
-- **Vị trí**: `TqkLibrary.Aegisub/Models/AegisubTemplateConfigureData.cs:102`
-- **Vì sao**: mọi field kiểu int/string trong template sinh ra script Lua sai.
-- **Ngày ghi**: 2026-11-30
-
 ### [Cao] `SplitWords` trả trùng dòng khi câu vừa khung
 
 - **Vấn đề**: khi `size.Width <= maxWidth` đã `yield return sentence` nhưng không `yield break`, nên vẫn chạy tiếp phần tách và trả thêm các dòng con.
