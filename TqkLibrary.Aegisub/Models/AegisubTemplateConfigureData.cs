@@ -13,8 +13,11 @@ namespace TqkLibrary.Aegisub.Models
 
 
 
-        static readonly Regex regex_FieldValues = new Regex("\\[([A-z0-9]+);([A-z0-9]+)\\]");
-        static readonly Regex regex_FieldValues_MinMax = new Regex("\\[([A-z0-9]+);([A-z0-9]+);([A-z0-9]+);([A-z0-9]+)\\]");
+        // Name: letters/digits/underscore. Value also allows '.' and '-' so decimal and negative numbers match.
+        const string NamePattern = "[A-Za-z0-9_]+";
+        const string ValuePattern = "[A-Za-z0-9_.\\-]+";
+        static readonly Regex regex_FieldValues = new Regex($"\\[({NamePattern});({ValuePattern})\\]");
+        static readonly Regex regex_FieldValues_MinMax = new Regex($"\\[({NamePattern});({ValuePattern});({ValuePattern});({ValuePattern})\\]");
         public virtual async Task LoadFieldAsync()
         {
             var lines = await File.ReadAllLinesAsync(TemplateFilePath);
@@ -102,7 +105,8 @@ namespace TqkLibrary.Aegisub.Models
                             replaced = Convert.ToString(item.Value.Value, System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty;
                         }
 
-                        line = Regex.Replace(line, $"\\[{Regex.Escape(item.Key)};([A-z0-9]+)\\]", replaced);
+                        // Replace both [name;value] and [name;value;min;max] placeholders.
+                        line = Regex.Replace(line, $"\\[{Regex.Escape(item.Key)};{ValuePattern}(?:;{ValuePattern};{ValuePattern})?\\]", replaced);
                     }
                     return line;
                 })

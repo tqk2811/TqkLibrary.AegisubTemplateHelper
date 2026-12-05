@@ -1,12 +1,5 @@
 # Backlog
 
-### [Vừa] Regex field không khớp giá trị thập phân/âm, field min/max không được thay
-
-- **Vấn đề**: nhóm `([A-z0-9]+)` không chứa `.` hay `-`, nên `[xFloat;1.5]` hoặc giá trị âm không được nhận; `GetSubCommentsAsync` chỉ thay mẫu 2 phần `[name;x]`, mẫu 4 phần `[name;v;min;max]` giữ nguyên trong output. `[A-z]` còn khớp cả các ký tự `[\]^_` và backtick.
-- **Vị trí**: `TqkLibrary.Aegisub/Models/AegisubTemplateConfigureData.cs:16-17,105`
-- **Vì sao**: field float trong template không dùng được; script Lua chứa placeholder thô.
-- **Ngày ghi**: 2026-11-30
-
 ### [Vừa] Cancellation không tới tiến trình aegisub-cli
 
 - **Vấn đề**: `GetSubCommentsAsync()` gọi không truyền token; `process.WaitForExitAsync()` không nhận `cancellationToken`, huỷ cũng không kill tiến trình.
